@@ -4,6 +4,8 @@ vim.pack.add({
     -- Git
     { src = "https://github.com/dlyongemallo/diffview.nvim", load = false },
 
+    -- UI
+    { src = "https://github.com/AvengeMedia/base46" },
     -- LSP
     { src = "https://github.com/neovim/nvim-lspconfig" },
     { src = "https://github.com/folke/lazydev.nvim" },
@@ -44,4 +46,5 @@ require "plugins.lsp"
 require "plugins.treesitter"
 require "plugins.debug"
 require "plugins.testing"
-require("plugins.theme_reload").setup()
+
+vim.cmd "colorscheme dms"

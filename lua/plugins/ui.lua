@@ -2,58 +2,6 @@ require("vim._core.ui2").enable()
 require("mini.icons").setup()
 MiniIcons.mock_nvim_web_devicons()
 
-require("mini.input").setup()
-require("mini.notify").setup()
-
-require("mini.indentscope").setup({
-    symbol = "│",
-    draw = {
-        delay = 0,
-        animation = require("mini.indentscope").gen_animation.quadratic({
-            easing = "out",
-            duration = 100,
-            unit = "total",
-        }),
-    },
-    options = {
-        indent_at_cursor = false,
-    },
-})
-
-require("mini.files").setup()
-local show_dotfiles = true
-vim.api.nvim_create_autocmd("User", {
-    pattern = "MiniFilesBufferCreate",
-    callback = function(args)
-        vim.keymap.set("n", "<M-h>", function()
-            show_dotfiles = not show_dotfiles
-            MiniFiles.refresh({
-                content = {
-                    filter = show_dotfiles and function()
-                        return true
-                    end or function(e)
-                        return not vim.startswith(e.name, ".")
-                    end,
-                },
-            })
-        end, { buffer = args.data.buf_id })
-    end,
-})
-
-vim.api.nvim_create_autocmd("FileType", {
-    pattern = "minifiles",
-    callback = function()
-        vim.keymap.set("n", "<C-e>", function()
-            local state = require("mini.files").get_explorer_state()
-            local dir = state and state.windows and state.windows[#state.windows].path
-
-            vim.fn.jobstart({ "nautilus", dir }, { detach = true })
-        end, { buffer = true })
-    end,
-})
-
-vim.keymap.set("n", "<leader><tab>", MiniFiles.open, { desc = "File Explorer" })
-
 local miniclue = require "mini.clue"
 miniclue.setup({
     triggers = {
@@ -87,7 +35,7 @@ miniclue.setup({
         miniclue.gen_clues.marks(),
         miniclue.gen_clues.registers(),
         miniclue.gen_clues.z(),
-        miniclue.gen_clues.windows(), -- for <C-w>
+        miniclue.gen_clues.windows(),
     },
     window = {
         config = { width = "auto", anchor = "SE", row = "auto", col = "auto" },

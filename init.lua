@@ -17,8 +17,8 @@ vim.pack.add({
 
     -- Misc
     { src = "https://github.com/nvim-mini/mini.nvim" },
+    { src = "https://github.com/folke/snacks.nvim" },
     { src = "https://github.com/nvim-treesitter/nvim-treesitter" },
-    { src = "https://github.com/ibhagwan/fzf-lua" },
 
     -- Debug
     { src = "https://github.com/mfussenegger/nvim-dap" },
@@ -46,5 +46,6 @@ require "plugins.lsp"
 require "plugins.treesitter"
 require "plugins.debug"
 require "plugins.testing"
+require "plugins.snacks"
 
 vim.cmd "colorscheme dms"

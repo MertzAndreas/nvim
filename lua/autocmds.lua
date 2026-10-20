@@ -1,14 +1,18 @@
 vim.api.nvim_create_autocmd("VimEnter", {
     callback = function()
         local socket = os.getenv "KITTY_LISTEN_ON"
-        vim.fn.system("kitty @ --to " .. socket .. " set-spacing padding=0")
+        if socket then
+            vim.fn.system("kitty @ --to " .. socket .. " set-spacing padding=0")
+        end
     end,
 })
 
 vim.api.nvim_create_autocmd("VimLeave", {
     callback = function()
         local socket = os.getenv "KITTY_LISTEN_ON"
-        vim.fn.system("kitty @ --to " .. socket .. " set-spacing padding=10")
+        if socket then
+            vim.fn.system("kitty @ --to " .. socket .. " set-spacing padding=10")
+        end
     end,
 })
 

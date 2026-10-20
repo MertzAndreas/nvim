@@ -6,6 +6,7 @@ vim.pack.add({
 
     -- UI
     { src = "https://github.com/AvengeMedia/base46" },
+
     -- LSP
     { src = "https://github.com/neovim/nvim-lspconfig" },
     { src = "https://github.com/folke/lazydev.nvim" },
@@ -31,4 +32,11 @@ require "plugins.lsp"
 require "plugins.treesitter"
 require "plugins.snacks"
 
+require("base46").setup({
+    hl_override = {
+        DiffAdd = { fg = "NONE", bg = { "vibrant_green", "black", 75 } },
+        DiffChange = { fg = "NONE", bg = { "blue", "black", 85 } },
+        DiffText = { fg = "NONE", bg = { "blue", "black", 65 } },
+    },
+})
 vim.cmd "colorscheme dms"

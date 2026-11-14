@@ -1,5 +1,6 @@
 require("blink.cmp").setup({
     signature = { enabled = true },
+    snippets = { preset = "luasnip" },
     sources = {
         default = { "lsp", "path", "snippets", "buffer" },
     },
@@ -35,12 +36,24 @@ require("conform").setup({
         lsp_format = "fallback",
     },
     formatters_by_ft = {
+        javascript = { "prettier" },
+        javascriptreact = { "prettier" },
+        typescript = { "prettier" },
+        typescriptreact = { "prettier" },
+        json = { "jq" },
         lua = { "stylua" },
         rust = { "rustfmt" },
+        python = { "ruff_format" },
+        cs = { "csharpier", timeout_ms = 5000 },
     },
 })
 
+vim.keymap.set("n", "<leader>r", function()
+    require("conform").format()
+end, { desc = "Format file" })
+
 vim.lsp.enable({
+    "ts_ls",
     "rust_analyzer",
     "lua_ls",
     "nixd",

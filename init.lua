@@ -5,7 +5,7 @@ vim.pack.add({
     { src = "https://github.com/dlyongemallo/diffview.nvim", load = false },
 
     -- UI
-    { src = "https://github.com/AvengeMedia/base46" },
+    { src = "https://github.com/duxlabs-dev/base46" },
 
     -- LSP
     { src = "https://github.com/neovim/nvim-lspconfig" },
@@ -15,6 +15,8 @@ vim.pack.add({
     -- Editing
     { src = "https://github.com/saghen/blink.cmp", version = vim.version.range "*" },
     { src = "https://github.com/windwp/nvim-ts-autotag" },
+    { src = "https://github.com/rafamadriz/friendly-snippets" },
+    { src = "https://github.com/L3MON4D3/LuaSnip" },
 
     -- Misc
     { src = "https://github.com/nvim-mini/mini.nvim" },
@@ -40,3 +42,5 @@ require("base46").setup({
     },
 })
 vim.cmd "colorscheme dms"
+
+require("luasnip.loaders.from_vscode").lazy_load()

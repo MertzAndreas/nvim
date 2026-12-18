@@ -22,6 +22,7 @@ vim.pack.add({
     { src = "https://github.com/nvim-mini/mini.nvim" },
     { src = "https://github.com/folke/snacks.nvim" },
     { src = "https://github.com/nvim-treesitter/nvim-treesitter" },
+    { src = "https://github.com/mrcjkb/haskell-tools.nvim" },
 })
 require "options"
 require "keymaps"
@@ -44,3 +45,9 @@ require("base46").setup({
 vim.cmd "colorscheme dms"
 
 require("luasnip.loaders.from_vscode").lazy_load()
+
+require("custom.breadscrumbs").setup()
+require("custom.todo").setup({ dir = "~/Documents/todos" })
+vim.keymap.set("n", "<leader>t", function()
+    require("custom.todo").open()
+end)

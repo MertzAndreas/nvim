@@ -1,11 +1,22 @@
 local Snacks = require "snacks"
+
+local kinds = {}
+for _, name in ipairs(vim.lsp.protocol.SymbolKind) do
+    local icon, _, is_default = MiniIcons.get("lsp", name:lower())
+    if not is_default then
+        kinds[name] = icon .. " "
+    end
+end
+
 Snacks.setup({
     input = { enabled = true },
     notifier = { enabled = true },
     bigfile = { enabled = true },
     explorer = { enabled = true },
     indent = { enabled = true },
-    picker = { enabled = true },
+    picker = { enabled = true, icons = {
+        kinds = kinds,
+    } },
     quickfile = { enabled = true },
     scope = { enabled = true },
     words = { enabled = true },
@@ -36,13 +47,13 @@ vim.keymap.set("n", "<leader><Tab>", function()
     Snacks.explorer({
         layout = { layout = { position = "right" } },
         actions = {
-            open_nautilus = function(picker)
-                vim.fn.jobstart({ "nautilus", picker:dir() }, { detach = true })
+            open_file_explorer = function(picker)
+                vim.fn.jobstart({ "dfiles", picker:dir() }, { detach = true })
             end,
         },
         win = {
             list = {
-                keys = { ["<C-e>"] = "open_nautilus" },
+                keys = { ["<C-e>"] = "open_file_explorer" },
             },
         },
     })
@@ -114,6 +125,10 @@ vim.keymap.set("n", "<leader>sg", function()
     Snacks.picker.grep()
 end, { desc = "Grep" })
 
+vim.keymap.set("n", "<leader>sn", function()
+    Snacks.picker.grep({ dirs = { vim.env.VIMRUNTIME } })
+end, { desc = "Grep Neovim runtime" })
+
 vim.keymap.set({ "n", "x" }, "<leader>sw", function()
     Snacks.picker.grep_word()
 end, { desc = "Visual selection or word" })
@@ -145,6 +160,9 @@ end, { desc = "Buffer Diagnostics" })
 
 vim.keymap.set("n", "<leader>sh", function()
     Snacks.picker.help()
+end, { desc = "Help Pages" })
+vim.keymap.set("n", "<leader>st", function()
+    Snacks.picker.colorschemes()
 end, { desc = "Help Pages" })
 
 vim.keymap.set("n", "<leader>sH", function()

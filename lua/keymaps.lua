@@ -38,4 +38,9 @@ map("n", "<leader>Q", "<cmd>qa<cr>", { desc = "Quit All" })
 -- Plugins / commands
 map("n", "<leader>S", "<cmd>lua vim.pack.update()<cr>", { desc = "Package Sync" })
 map("n", "<leader>U", "<cmd>Undotree<cr>", { desc = "Undotree" })
-map("n", "<esc>", "<cmd>noh<cr>", { desc = "Clear search highlight" })
+
+map("n", "<Esc>", function()
+    local ns = vim.api.nvim_create_namespace "nvim.multicursor"
+    vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+    vim.cmd "nohlsearch"
+end, { desc = "Clear multicursors and search highlight" })

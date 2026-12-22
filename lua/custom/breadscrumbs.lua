@@ -3,6 +3,9 @@ local MertzBreadcrumbs = {}
 
 --- @param symbol lsp.DocumentSymbol
 function H.contain_cursor(symbol)
+    if symbol.range == nil then
+        return false
+    end
     local cursor_pos = vim.api.nvim_win_get_cursor(0)
     local cursor_line = cursor_pos[1] - 1
     return symbol.range.start.line <= cursor_line and symbol.range["end"].line >= cursor_line
